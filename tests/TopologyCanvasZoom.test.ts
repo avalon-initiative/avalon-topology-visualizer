@@ -58,7 +58,7 @@ describe('wheel zoom', () => {
     wheel(c, { deltaY: -5, ctrlKey: true })
     wheel(c, { deltaY: -3, deltaMode: 1 })
     wheel(c, { deltaY: -48, deltaMode: 0 })
-    const f = (w.emitted('zoom') as [number][]).map((z) => z[0])
+    const f = (w.emitted('zoom') as [number, unknown][]).map((z) => z[0])
     expect(f[1]).toBeGreaterThan(f[0])
     expect(f[1]).toBeCloseTo(Math.exp(0.05), 12)
     expect(f[2]).toBeCloseTo(f[3], 12)
